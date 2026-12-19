@@ -1,0 +1,10 @@
+relationship b0e0d1f6-da58-4fe6-a935-fa0929aff332
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Employee Data'.JoiningDate
+	toColumn: LocalDateTable_06190bd4-eb0c-413b-9115-e51f2771d0aa.Date
+
+relationship 294b3298-acdc-4b33-b9a2-d1c67e1522a5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Employee Data'.JoiningMonth
+	toColumn: LocalDateTable_731e0aa0-7e29-4f99-860e-96639508fc4d.Date
+

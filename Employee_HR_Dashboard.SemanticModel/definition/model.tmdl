@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["Employee Data"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Employee Data'
+ref table DateTableTemplate_3b41620a-dbeb-458d-b72b-d98295151117
+ref table LocalDateTable_06190bd4-eb0c-413b-9115-e51f2771d0aa
+ref table LocalDateTable_731e0aa0-7e29-4f99-860e-96639508fc4d
+
+ref cultureInfo en-US
+

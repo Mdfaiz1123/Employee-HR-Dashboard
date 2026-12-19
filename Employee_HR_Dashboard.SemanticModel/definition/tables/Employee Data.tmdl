@@ -1,0 +1,138 @@
+table 'Employee Data'
+	lineageTag: 561e6daa-a07c-4425-95f2-8eb1409098d7
+
+	measure 'Attrition Count' =
+			
+			CALCULATE(
+			    COUNTROWS('Employee Data'),
+			    'Employee Data'[Attrition] = "Yes"
+			)
+		formatString: 0
+		lineageTag: 1099aa48-b6a5-41e7-97ff-2fcf479fb90a
+
+	measure 'New Hires' =
+			
+			DISTINCTCOUNT('Employee Data'[EmployeeID])
+		formatString: 0
+		lineageTag: 8116bfe9-bd36-4b11-9f48-13eb5f43dee4
+
+	column EmployeeID
+		dataType: string
+		lineageTag: 649ce3ed-923d-41f3-9f40-2b22411a5765
+		summarizeBy: none
+		sourceColumn: EmployeeID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: 2a248a40-583f-40fe-926a-04b2f960026d
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: bcad4679-ef60-4e6b-91d8-76f6044e5171
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 1775ca42-5800-443a-93fe-377b176f01fb
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column JobRole
+		dataType: string
+		lineageTag: f410755c-02b1-40a1-83bd-76b723e69b01
+		summarizeBy: none
+		sourceColumn: JobRole
+
+		annotation SummarizationSetBy = Automatic
+
+	column AnnualSalary_INR
+		dataType: int64
+		formatString: 0
+		lineageTag: 369ab301-4f36-4419-acc6-fa1f36dea55f
+		summarizeBy: sum
+		sourceColumn: AnnualSalary_INR
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoiningDate
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b813af19-0166-4f7a-acf7-88f04b5ac043
+		summarizeBy: none
+		sourceColumn: JoiningDate
+
+		variation Variation
+			isDefault
+			relationship: b0e0d1f6-da58-4fe6-a935-fa0929aff332
+			defaultHierarchy: LocalDateTable_06190bd4-eb0c-413b-9115-e51f2771d0aa.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Attrition
+		dataType: string
+		lineageTag: d66ecf10-6b5f-4bb4-aaa6-746698318653
+		summarizeBy: none
+		sourceColumn: Attrition
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 30a52ba9-8eae-44ce-95ef-4f54b9f8d324
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoiningYear
+		dataType: int64
+		formatString: 0
+		lineageTag: e7271daf-4084-4e19-a92a-4f129a610571
+		summarizeBy: sum
+		sourceColumn: JoiningYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column JoiningMonth
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ca5b9ee8-7978-4ce3-bae6-800f6149220d
+		summarizeBy: none
+		sourceColumn: JoiningMonth
+
+		variation Variation
+			isDefault
+			relationship: 294b3298-acdc-4b33-b9a2-d1c67e1522a5
+			defaultHierarchy: LocalDateTable_731e0aa0-7e29-4f99-860e-96639508fc4d.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Employee Data' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\acer\OneDrive\Desktop\dataset\HR_Analytics_Dashboard_Data.xlsx"), null, true),
+				    #"Employee Data_Sheet" = Source{[Item="Employee Data",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Employee Data_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"EmployeeID", type text}, {"Gender", type text}, {"Age", Int64.Type}, {"Department", type text}, {"JobRole", type text}, {"AnnualSalary_INR", Int64.Type}, {"JoiningDate", type date}, {"Attrition", type text}, {"AgeGroup", type text}, {"JoiningYear", Int64.Type}, {"JoiningMonth", type date}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
